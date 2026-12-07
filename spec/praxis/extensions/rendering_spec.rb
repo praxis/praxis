@@ -37,7 +37,7 @@ describe Praxis::Extensions::Rendering do
       end
 
       it 'sets the Content-Type header' do
-        expect(response.headers['Content-Type']).to eq 'application/vnd.acme.person'
+        expect(response.headers['content-type']).to eq 'application/vnd.acme.person'
       end
     end
 

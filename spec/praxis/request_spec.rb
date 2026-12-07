@@ -17,6 +17,16 @@ describe Praxis::Request do
 
   let(:action) { Instances.definition.actions[:show] }
 
+  describe '#raw_payload' do
+    context 'without a rack.input (optional since Rack 3.1)' do
+      before { env.delete('rack.input') }
+
+      it 'is nil' do
+        expect(Praxis::Request.new(env).raw_payload).to be_nil
+      end
+    end
+  end
+
   let(:context) do
     {
       params: [Attributor::ROOT_PREFIX, 'params'],

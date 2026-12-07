@@ -21,7 +21,7 @@ module Praxis
       def display(object, include_nil: false, encoder: default_encoder)
         identifier = Praxis::MediaTypeIdentifier.load(media_type.identifier)
         identifier += encoder unless encoder.blank?
-        response.headers['Content-Type'] = identifier.to_s
+        response.headers['content-type'] = identifier.to_s
         response.body = render(object, include_nil: include_nil)
         response
       rescue Praxis::Renderer::CircularRenderingError => e

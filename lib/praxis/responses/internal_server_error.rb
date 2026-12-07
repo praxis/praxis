@@ -9,7 +9,7 @@ module Praxis
 
       def initialize(error: nil, **opts)
         super(**opts)
-        @headers['Content-Type'] = 'application/json' # TODO: might want an error mediatype
+        @headers['content-type'] = 'application/json' # TODO: might want an error mediatype
         @error = error
       end
 

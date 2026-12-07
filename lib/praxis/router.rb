@@ -97,8 +97,8 @@ module Praxis
           pretty_versions = attempted_versions.collect(&:inspect).join(', ')
           body += " Available versions = #{pretty_versions}."
         end
-        headers = { 'Content-Type' => 'text/plain' }
-        headers['X-Cascade'] = 'pass' if Praxis::Application.instance.config.praxis.x_cascade
+        headers = { 'content-type' => 'text/plain' }
+        headers['x-cascade'] = 'pass' if Praxis::Application.instance.config.praxis.x_cascade
         result = [404, headers, [body]]
       end
       result

@@ -6,14 +6,14 @@ module Praxis
       def initialize(status: self.class.status, headers: {}, body: '')
         @name    = response_name
         @status  = status
-        @headers = headers
-        @body    = body
+        self.headers = headers
+        @body = body
       end
 
       def handle
         case @body
         when Praxis::Types::MultipartArray
-          @headers['Content-Type'] = @body.content_type if @headers['Content-Type'].nil?
+          @headers['content-type'] = @body.content_type if @headers['content-type'].nil?
         end
       end
 

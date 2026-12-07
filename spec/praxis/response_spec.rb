@@ -82,6 +82,47 @@ describe Praxis::Response do
     end
   end
 
+  describe 'headers' do
+    subject(:response) { Praxis::Responses::Ok.new(headers: { 'Content-Type' => 'text/plain', 'X-Header' => 'Foobar' }, location: '/somewhere') }
+
+    it 'can be read regardless of the case used' do
+      expect(response.headers['Content-Type']).to eq('text/plain')
+      expect(response.headers['content-type']).to eq('text/plain')
+      expect(response.headers.key?('Location')).to be(true)
+    end
+
+    it 'reads back the content type written with #content_type=' do
+      response.content_type = 'application/json'
+      expect(response.content_type.to_s).to eq('application/json')
+    end
+
+    context 'when Rack requires lowercase names (Rack 3)', if: defined?(::Rack::Headers) do
+      it 'stores header names in lowercase' do
+        expect(response.headers.keys).to match_array(%w[content-type x-header location])
+      end
+
+      it 'is returned in lowercase from #finish' do
+        _, headers, = response.finish
+        expect(headers.keys).to match_array(%w[content-type x-header location])
+      end
+
+      it 'lowercases names when assigned through #headers=' do
+        response.headers = { 'Content-Type' => 'text/html' }
+        expect(response.headers.keys).to eq(['content-type'])
+      end
+
+      it 'lowercases the names of the multipart headers added with #add_part' do
+        response.add_part(Praxis::MultipartPart.new('x', {}), 'part')
+        expect(response.headers.keys).to eq(response.headers.keys.map(&:downcase))
+      end
+
+      it 'lowercases names written with #content_type=' do
+        response.content_type = 'application/json'
+        expect(response.headers.keys).to_not include('Content-Type')
+      end
+    end
+  end
+
   describe '#encode!' do
     let(:response_body_structured_data) { [{ 'moo' => 'bah' }] }
     let(:response_body_entity) { '[{"moo": "bah"}]' }

@@ -59,7 +59,7 @@ describe Praxis::MiddlewareApp do
       end
 
       context '404/405 responses with X-Cascade = pass' do
-        let(:praxis_response) { [404, { 'X-Cascade' => 'pass' }] }
+        let(:praxis_response) { [404, { 'x-cascade' => 'pass' }] }
         it 'are forwarded to the target app' do
           expect(response).to be(target_response)
         end

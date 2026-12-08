@@ -25,6 +25,28 @@ describe Praxis::Request do
         expect(Praxis::Request.new(env).raw_payload).to be_nil
       end
     end
+
+    context 'when an earlier middleware already read rack.input' do
+      before { rack_input.read }
+
+      it 'reads the body from the start' do
+        expect(Praxis::Request.new(env).raw_payload).to eq('{"something": "given"}')
+      end
+    end
+
+    context 'when an earlier middleware parsed a form body' do
+      let(:rack_input) { StringIO.new('company_name=Acme&is_company=true') }
+      let(:env_content_type) { 'application/x-www-form-urlencoded' }
+
+      before do
+        env['REQUEST_METHOD'] = 'POST'
+        Rack::MethodOverride.new(->(_) { [200, {}, []] }).call(env)
+      end
+
+      it 'still sees the full body' do
+        expect(Praxis::Request.new(env).raw_payload).to eq('company_name=Acme&is_company=true')
+      end
+    end
   end
 
   let(:context) do

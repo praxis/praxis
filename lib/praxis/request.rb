@@ -65,9 +65,11 @@ module Praxis
     end
 
     def raw_payload
-      @raw_payload ||= if (input = env['rack.input']&.read)
-                         env['rack.input'].rewind if env['rack.input'].respond_to?(:rewind)
-                         input
+      @raw_payload ||= if (input = env['rack.input'])
+                         input.rewind if input.respond_to?(:rewind)
+                         body = input.read
+                         input.rewind if input.respond_to?(:rewind)
+                         body
                        end
     end
 

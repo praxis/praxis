@@ -1,5 +1,15 @@
 # Praxis Changelog
 
+## 2.1.0
+
+- Add Rack 3 support (#426)
+  - Response headers now use `Rack::Headers` (lowercase names, case-insensitive lookup) when available, falling back to `Rack::Utils::HeaderHash` on Rack 2
+  - Handle requests without `rack.input` (optional as of Rack 3.1), and rewind it before reading the raw payload
+
+## 2.0.2
+
+- Declare parslet as a runtime dependency
+
 ## 2.0.1
 
 - Relax the version specification for the terminal-table dependency

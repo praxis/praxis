@@ -38,7 +38,7 @@ module Praxis
 
       result = Praxis::Application.instance.call(env)
 
-      if [404, 405].include?(result[0].to_i) && result[1]['X-Cascade'] == 'pass'
+      if [404, 405].include?(result[0].to_i) && result[1]['x-cascade'] == 'pass'
         last_body = result[2]
         last_body.close if last_body.respond_to? :close
         target.call(env)

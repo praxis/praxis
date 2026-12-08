@@ -174,8 +174,8 @@ describe Praxis::Router do
 
       it 'sets X-Cascade: pass by default' do
         _, headers, = router.call(request)
-        expect(headers).to have_key('X-Cascade')
-        expect(headers['X-Cascade']).to eq('pass')
+        expect(headers).to have_key('x-cascade')
+        expect(headers['x-cascade']).to eq('pass')
       end
 
       context 'with X-Cascade disabled' do
@@ -186,7 +186,7 @@ describe Praxis::Router do
 
         it 'does not set X-Cascade: pass' do
           _, headers, = router.call(request)
-          expect(headers).to_not have_key('X-Cascade')
+          expect(headers).to_not have_key('x-cascade')
         end
       end
 
@@ -200,7 +200,7 @@ describe Praxis::Router do
             let(:unmatched_versions) { Set.new([]) }
 
             it 'returns a basic "NotFound" response: 404 status, text/plain content and "NotFound" body' do
-              expect(router.call(request)).to eq([404, { 'Content-Type' => 'text/plain', 'X-Cascade' => 'pass' }, ['NotFound']])
+              expect(router.call(request)).to eq([404, { 'content-type' => 'text/plain', 'x-cascade' => 'pass' }, ['NotFound']])
             end
           end
 
@@ -221,7 +221,7 @@ describe Praxis::Router do
             it 'returns a specific body response noting that the version might be wrong (and which could be right)' do
               code, headers, body = router.call(request)
               expect(code).to eq(404)
-              expect(headers['Content-Type']).to eq('text/plain')
+              expect(headers['content-type']).to eq('text/plain')
               expect(body.first).to eq("NotFound. Your request specified API version = \"#{request_version}\". Available versions = \"1.0\", \"2.0\".")
             end
           end

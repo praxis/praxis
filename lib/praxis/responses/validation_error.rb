@@ -5,7 +5,7 @@ module Praxis
     class ValidationError < BadRequest
       def initialize(summary:, errors: nil, exception: nil, documentation: nil, **opts)
         super(**opts)
-        @headers['Content-Type'] = 'application/json' # TODO: might want an error mediatype
+        @headers['content-type'] = 'application/json' # TODO: might want an error mediatype
         @errors = errors
         @errors = [exception.message] if !@errors && exception&.message # The exception message will the the only error if no errors are passed in
         @exception = exception

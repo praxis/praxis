@@ -2,9 +2,12 @@
 
 module Praxis
   class Response
-    attr_reader :name, :parts
+    attr_accessor :status, :body, :request
+    attr_reader :name, :parts, :headers
 
-    attr_accessor :status, :headers, :body, :request
+    # Rack 3 requires lowercase response header names. Rack::Headers lowercases them and
+    # looks them up case-insensitively; Rack 2 does not have it, so use its HeaderHash.
+    HEADERS_CLASS = defined?(::Rack::Headers) ? ::Rack::Headers : ::Rack::Utils::HeaderHash
 
     class << self
       attr_accessor :response_name, :status
@@ -18,18 +21,22 @@ module Praxis
     def initialize(status: self.class.status, headers: {}, body: nil, location: nil)
       @name    = response_name
       @status  = status
-      @headers = headers
-      @body    = body
-      @headers['Location'] = location if location
+      self.headers = headers
+      @body = body
+      @headers['location'] = location if location
       @form_data = nil
       @parts = {}
+    end
+
+    def headers=(value)
+      @headers = HEADERS_CLASS[value]
     end
 
     # Determine the content type of this response.
     #
     # @return [MediaTypeIdentifier]
     def content_type
-      MediaTypeIdentifier.load(headers['Content-Type']).freeze
+      MediaTypeIdentifier.load(headers['content-type']).freeze
     end
 
     # Set the content type for this response.
@@ -38,7 +45,7 @@ module Praxis
     # @return [String]
     # @param [String,MediaTypeIdentifier] identifier
     def content_type=(identifier)
-      headers['Content-Type'] = MediaTypeIdentifier.load(identifier).to_s
+      headers['content-type'] = MediaTypeIdentifier.load(identifier).to_s
     end
 
     def handle; end
